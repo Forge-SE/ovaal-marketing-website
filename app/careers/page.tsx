@@ -37,7 +37,20 @@ const perks = [
   { title: "A team that pushes you", body: "Ambitious people who care about the craft, the customer and each other." },
 ];
 
-const pill = "group relative isolate inline-flex min-h-12 items-center justify-center overflow-hidden rounded-full px-7 py-3 text-sm font-semibold transition-[color,scale] duration-150 active:scale-[.96] focus-visible:outline-2 focus-visible:outline-offset-4";
+// Stock photography under the Unsplash License, used as mood imagery rather than pictures of the
+// Ovaal team. Sources (unsplash.com/photos/…): team-collaborating kwzWjTnDPLk (@disruptxn),
+// colleagues-smiling P6-3klZ9Ypw (@cutinamoment), sofa-discussion M7ALc3UuX_g (@iwaria),
+// terrace-remote KfnUVCCTDDI (@ethnoza), garden-call ql0Bzke7too (@officialnanakay),
+// celebrating-outdoors 3DG8UO3T1tk (@yanick_folly_229), headphones-smiling nBiJoRbVHmA (@mhyk3y).
+function Photo({ src, alt, sizes, position = "center", priority = false }: { src: string; alt: string; sizes: string; position?: string; priority?: boolean }) {
+  return (
+    <div className="relative h-full min-h-0 overflow-hidden rounded-[1.5rem] bg-primary-foreground/10 sm:rounded-[1.75rem]">
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" style={{ objectPosition: position }} />
+    </div>
+  );
+}
+
+const pill ="group relative isolate inline-flex min-h-12 items-center justify-center overflow-hidden rounded-full px-7 py-3 text-sm font-semibold transition-[color,scale] duration-150 active:scale-[.96] focus-visible:outline-2 focus-visible:outline-offset-4";
 
 export default function CareersPage() {
   return (
@@ -73,6 +86,10 @@ export default function CareersPage() {
                 ))}
             </dl>
           </div>
+          <div className="mx-auto mt-14 grid h-[260px] max-w-7xl grid-cols-[1.7fr_1fr] gap-3 sm:mt-20 sm:h-[420px] lg:h-[540px]">
+            <Photo src="/careers/team-collaborating.webp" alt="A group of young colleagues working together at their laptops" sizes="(min-width: 1280px) 800px, 62vw" priority />
+            <Photo src="/careers/colleagues-smiling.webp" alt="Two colleagues smiling while working at a laptop" sizes="(min-width: 1280px) 470px, 37vw" position="center 30%" priority />
+          </div>
         </section>
 
         <div aria-hidden="true" className="overflow-hidden bg-primary py-4 text-primary-foreground">
@@ -104,7 +121,10 @@ export default function CareersPage() {
               <h2 id="how-we-work-title" className="text-[clamp(2.2rem,4.5vw,4rem)] leading-none font-medium tracking-[-.055em]">How we work</h2>
               <p className="max-w-sm font-subtext text-sm leading-relaxed text-primary-foreground/65">Six principles that shape how we build, decide and treat each other.</p>
             </Reveal>
-            <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <Reveal className="mt-12 h-[240px] sm:h-[360px] lg:h-[440px]">
+              <Photo src="/careers/sofa-discussion.webp" alt="Three colleagues talking through an idea on a sofa" sizes="(min-width: 1280px) 1280px, 100vw" position="center 45%" />
+            </Reveal>
+            <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {principles.map((principle, index) => (
                 <li key={principle.title}>
                   <Reveal delay={(index % 3) * .08} className="flex h-full flex-col rounded-[1.75rem] bg-white p-7 ring-1 ring-primary-foreground/8 transition-colors duration-200 hover:bg-primary/25">
@@ -138,15 +158,25 @@ export default function CareersPage() {
                 ))}
               </ul>
             </div>
+            <div className="mt-10 grid h-[220px] grid-cols-2 gap-3 sm:h-[340px]">
+              <Photo src="/careers/terrace-remote.webp" alt="Someone working on a laptop from a leafy terrace" sizes="(min-width: 1280px) 600px, 46vw" />
+              <Photo src="/careers/garden-call.webp" alt="Someone on a call in a garden with a laptop open beside them" sizes="(min-width: 1280px) 600px, 46vw" position="40% center" />
+            </div>
           </div>
         </section>
 
         <section aria-labelledby="perks-title" className="px-6 py-20 sm:px-12 sm:py-28 lg:px-16">
           <div className="mx-auto max-w-7xl">
-            <Reveal className="max-w-2xl">
-              <h2 id="perks-title" className="text-[clamp(2.2rem,4.5vw,4rem)] leading-[1.02] font-medium tracking-[-.055em]">Why you’ll love it here</h2>
-              <p className="mt-5 font-subtext text-base leading-relaxed text-primary-foreground/70">We’re building a place where ambitious people do the best work of their careers, and still have a life outside it.</p>
-            </Reveal>
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end">
+              <Reveal className="max-w-2xl">
+                <h2 id="perks-title" className="text-[clamp(2.2rem,4.5vw,4rem)] leading-[1.02] font-medium tracking-[-.055em]">Why you’ll love it here</h2>
+                <p className="mt-5 font-subtext text-base leading-relaxed text-primary-foreground/70">We’re building a place where ambitious people do the best work of their careers, and still have a life outside it.</p>
+              </Reveal>
+              <Reveal delay={.1} className="grid h-[240px] grid-cols-2 gap-3 sm:h-[340px]">
+                <Photo src="/careers/celebrating-outdoors.webp" alt="Friends celebrating together outdoors" sizes="(min-width: 1024px) 330px, 46vw" />
+                <Photo src="/careers/headphones-smiling.webp" alt="A woman in headphones smiling at her phone" sizes="(min-width: 1024px) 330px, 46vw" position="30% center" />
+              </Reveal>
+            </div>
             <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {perks.map((perk, index) => (
                 <li key={perk.title}>
