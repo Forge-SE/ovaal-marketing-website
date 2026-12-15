@@ -36,7 +36,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${tomatoGrotesk.variable} ${seasonSans.variable} h-full antialiased`}>
+    // Browser extensions often add attributes to <html> before React loads; that alone shouldn't count as a hydration error.
+    <html lang="en" suppressHydrationWarning className={`${tomatoGrotesk.variable} ${seasonSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col"><PageTransitionProvider>{children}</PageTransitionProvider><CookieConsent /></body>
     </html>
   );

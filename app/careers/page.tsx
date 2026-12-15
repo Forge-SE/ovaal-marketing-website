@@ -1,47 +1,59 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { JobBoard } from "@/components/careers/job-board";
+import { IconTile, MapTile, type CountryName, type IconName } from "@/components/careers/icon-tile";
 import { Reveal } from "@/components/careers/reveal";
 import { HoverFill } from "@/components/marketing/hover-fill";
 import { CookieSettingsButton } from "@/components/privacy/cookie-settings-button";
 
 export const metadata: Metadata = {
   title: "Careers — Ovaal",
-  description: "Join a young, ambitious, remote-first team across Ghana, Nigeria and the United States, building the platform restaurants run on.",
+  description: "Join a young, ambitious, remote-first global team building the platform restaurants run on.",
 };
 
 const values = ["Move fast", "Own it", "Work from anywhere", "Say it straight", "Obsess over restaurants", "Raise the bar"];
 
-const principles = [
-  { title: "Move fast, then make it better.", body: "We’d rather ship, learn and improve than wait for perfect. Speed is a habit, and we practise it every day." },
-  { title: "Own it, end to end.", body: "You own your work from the first idea to the result, with the trust to make the calls along the way." },
-  { title: "Freedom, with accountability.", body: "Work from anywhere, on a schedule that suits you. What counts is what you deliver, not when you’re online." },
-  { title: "Obsess over restaurants.", body: "Every decision starts with the people running a busy service. We listen closely and build for how they really work." },
-  { title: "Say it straight.", body: "We’re direct, kind and honest with each other. The best idea wins, wherever it comes from." },
-  { title: "Raise the bar together.", body: "We push each other to grow, celebrate the wins and learn from the misses quickly." },
+const principles: { icon: IconName; title: string; body: string }[] = [
+  { icon: "bolt", title: "Move fast, then make it better.", body: "We’d rather ship, learn and improve than wait for perfect. Speed is a habit, and we practise it every day." },
+  { icon: "flag", title: "Own it, end to end.", body: "You own your work from the first idea to the result, with the trust to make the calls along the way." },
+  { icon: "compass", title: "Freedom, with accountability.", body: "Work from anywhere, on a schedule that suits you. What counts is what you deliver, not when you’re online." },
+  { icon: "cloche", title: "Obsess over restaurants.", body: "Every decision starts with the people running a busy service. We listen closely and build for how they really work." },
+  { icon: "speech", title: "Say it straight.", body: "We’re direct, kind and honest with each other. The best idea wins, wherever it comes from." },
+  { icon: "climb", title: "Raise the bar together.", body: "We push each other to grow, celebrate the wins and learn from the misses quickly." },
 ];
 
-const locations = [
-  { country: "Ghana", zone: "GMT" },
-  { country: "Nigeria", zone: "WAT" },
-  { country: "United States", zone: "US time zones" },
+const locations: { country: string; map: CountryName; zone: string }[] = [
+  { country: "Ghana", map: "ghana", zone: "GMT" },
+  { country: "Nigeria", map: "nigeria", zone: "WAT" },
+  { country: "United States", map: "united-states", zone: "US time zones" },
 ];
 
-const perks = [
-  { title: "Work from anywhere", body: "Home, a café or a co-working space. Pick the place where you do your best work." },
-  { title: "Own your time", body: "Flexible hours, built around outcomes rather than time spent online." },
-  { title: "Real responsibility, early", body: "A small team with a big scope. Your work ships and makes a difference from your first weeks." },
-  { title: "Learn fast", body: "Work alongside product, design, engineering, sales and operations, and grow faster for it." },
-  { title: "Work that matters", body: "What you build runs real restaurants: their orders, their kitchens and their guests’ experience." },
-  { title: "A team that pushes you", body: "Ambitious people who care about the craft, the customer and each other." },
+const rituals: { icon: IconName; title: string; body: string; photo: string; alt: string; position?: string }[] = [
+  { icon: "plane", title: "Team offsites", body: "A few times a year we get together in person, wherever the team is, to plan what’s next, build together and celebrate what we’ve done." , photo: "/careers/offsite-waterfall.webp", alt: "A group of friends on a trip to a waterfall", position: "center 70%" },
+  { icon: "screen", title: "Demo days", body: "We regularly show each other what we’ve shipped. Big feature or small fix, good work gets seen." , photo: "/careers/demo-presenting.webp", alt: "A woman presenting an idea to a room", position: "center 30%" },
+  { icon: "confetti", title: "Loud about wins", body: "A new restaurant goes live, a record weekend, a stubborn bug finally fixed. We make noise about it." , photo: "/careers/wins-road-trip.webp", alt: "A joyful group of friends on a road trip" },
+  { icon: "utensils", title: "Time with restaurants", body: "Everyone spends time with the restaurants we serve, from watching a busy service to a call with an owner." , photo: "/audiences/local-eateries.webp", alt: "A local eatery with food ready at the serving counter" },
+  { icon: "code", title: "Hack weeks", body: "We set time aside to build the ideas that don’t fit on the roadmap yet. Some of the best ones end up on it." , photo: "/careers/hack-coding.webp", alt: "Two people coding together at a monitor" },
+  { icon: "book", title: "Learning out loud", body: "We share what we’re learning, from short talks to write-ups, so the whole team gets better together." , photo: "/careers/learning-talk.webp", alt: "Three people listening closely during a talk" },
+];
+
+const perks: { icon: IconName; title: string; body: string }[] = [
+  { icon: "globe", title: "Work from anywhere", body: "Home, a café or a co-working space. Pick the place where you do your best work." },
+  { icon: "clock", title: "Own your time", body: "Flexible hours, built around outcomes rather than time spent online." },
+  { icon: "key", title: "Real responsibility, early", body: "A small team with a big scope. Your work ships and makes a difference from your first weeks." },
+  { icon: "bulb", title: "Learn fast", body: "Work alongside product, design, engineering, sales and operations, and grow faster for it." },
+  { icon: "heart", title: "Work that matters", body: "What you build runs real restaurants: their orders, their kitchens and their guests’ experience." },
+  { icon: "people", title: "A team that pushes you", body: "Ambitious people who care about the craft, the customer and each other." },
 ];
 
 // Stock photography under the Unsplash License, used as mood imagery rather than pictures of the
 // Ovaal team. Sources (unsplash.com/photos/…): team-collaborating kwzWjTnDPLk (@disruptxn),
 // colleagues-smiling P6-3klZ9Ypw (@cutinamoment), sofa-discussion M7ALc3UuX_g (@iwaria),
 // terrace-remote KfnUVCCTDDI (@ethnoza), garden-call ql0Bzke7too (@officialnanakay),
-// celebrating-outdoors 3DG8UO3T1tk (@yanick_folly_229), headphones-smiling nBiJoRbVHmA (@mhyk3y).
+// celebrating-outdoors 3DG8UO3T1tk (@yanick_folly_229), headphones-smiling nBiJoRbVHmA (@mhyk3y),
+// offsite-waterfall QkftoMBGJNU (@twendeafricatours), demo-presenting QzS4u1uTwuY (@ideanaire),
+// wins-road-trip WiP0H3CrunM (@anniespratt), hack-coding IgUR1iX0mqM (@disruptxn),
+// learning-talk MDcaad-_hv0 (@ladyufoma001).
 function Photo({ src, alt, sizes, position = "center", priority = false }: { src: string; alt: string; sizes: string; position?: string; priority?: boolean }) {
   return (
     <div className="relative h-full min-h-0 overflow-hidden rounded-[1.5rem] bg-primary-foreground/10 sm:rounded-[1.75rem]">
@@ -50,7 +62,9 @@ function Photo({ src, alt, sizes, position = "center", priority = false }: { src
   );
 }
 
-const pill ="group relative isolate inline-flex min-h-12 items-center justify-center overflow-hidden rounded-full px-7 py-3 text-sm font-semibold transition-[color,scale] duration-150 active:scale-[.96] focus-visible:outline-2 focus-visible:outline-offset-4";
+const rolesUrl = "https://app.getrolio.com/ovaal";
+
+const pill = "group relative isolate inline-flex min-h-12 items-center justify-center overflow-hidden rounded-full px-7 py-3 text-sm font-semibold transition-[color,scale] duration-150 active:scale-[.96] focus-visible:outline-2 focus-visible:outline-offset-4";
 
 export default function CareersPage() {
   return (
@@ -60,7 +74,7 @@ export default function CareersPage() {
       <header className="bg-primary-foreground px-6 text-white sm:px-12 lg:px-16">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 py-6">
           <Link href="/" aria-label="Ovaal home" className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><Image src="/pwa-192x192.png" alt="" width={30} height={30} className="rounded-lg" /><span className="text-2xl font-semibold tracking-[-.065em]">Ovaal</span></Link>
-          <a href="#open-roles" className={`${pill} min-h-11 px-5 py-2.5 text-xs text-primary-foreground hover:text-primary focus-visible:outline-primary`}><HoverFill color="dark" /><span className="relative z-10">Open roles</span></a>
+          <a href={rolesUrl} target="_blank" rel="noopener noreferrer" className={`${pill} min-h-11 px-5 py-2.5 text-xs text-primary-foreground hover:text-primary focus-visible:outline-primary`}><HoverFill color="dark" /><span className="relative z-10">Open roles</span><span className="sr-only"> (opens in a new tab)</span></a>
         </div>
       </header>
 
@@ -71,14 +85,14 @@ export default function CareersPage() {
             <div>
               <p className="text-xs font-medium tracking-[.14em] text-primary uppercase">Careers at Ovaal</p>
               <h1 id="careers-title" className="mt-6 max-w-[13ch] text-[clamp(2.9rem,7vw,6.25rem)] leading-[.98] font-medium tracking-[-.06em]">Build what restaurants run on.</h1>
-              <p className="mt-7 max-w-xl font-subtext text-base leading-relaxed text-white/75 sm:text-lg">We’re a young, remote-first team spread across Ghana, Nigeria and the United States. We move fast, take ownership and give each other the freedom to do our best work, wherever we are.</p>
+              <p className="mt-7 max-w-xl font-subtext text-base leading-relaxed text-white/75 sm:text-lg">We’re a young, remote-first global team, with teammates today in Ghana, Nigeria and the United States. We move fast, take ownership and give each other the freedom to do our best work, wherever we are.</p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <a href="#open-roles" className={`${pill} text-primary-foreground hover:text-primary focus-visible:outline-primary`}><HoverFill color="dark" /><span className="relative z-10">See open roles</span></a>
+                <a href={rolesUrl} target="_blank" rel="noopener noreferrer" className={`${pill} text-primary-foreground hover:text-primary focus-visible:outline-primary`}><HoverFill color="dark" /><span className="relative z-10">See open roles</span><span className="sr-only"> (opens in a new tab)</span></a>
                 <a href="#how-we-work" className={`${pill} border border-white/25 text-white hover:text-primary-foreground focus-visible:outline-primary`}><HoverFill color="lime" base="glass" /><span className="relative z-10">How we work</span></a>
               </div>
             </div>
             <dl className="grid grid-cols-3 gap-3 lg:grid-cols-1">
-                {[["3", "countries, one team"], ["Remote", "first, by design"], ["Day one", "ownership of real work"]].map(([value, label]) => (
+                {[["Global", "team, hiring anywhere"], ["Remote", "first, by design"], ["Day one", "ownership of real work"]].map(([value, label]) => (
                   <div key={label} className="rounded-3xl border border-white/10 bg-white/[.04] p-4 sm:p-6">
                     <dt className="sr-only">{label}</dt>
                     <dd><span className="block text-[clamp(1.35rem,3.4vw,2.6rem)] leading-none font-medium tracking-[-.05em] text-primary">{value}</span><span className="mt-2 block font-subtext text-xs leading-snug text-white/65 sm:text-sm">{label}</span></dd>
@@ -128,8 +142,11 @@ export default function CareersPage() {
               {principles.map((principle, index) => (
                 <li key={principle.title}>
                   <Reveal delay={(index % 3) * .08} className="flex h-full flex-col rounded-[1.75rem] bg-white p-7 ring-1 ring-primary-foreground/8 transition-colors duration-200 hover:bg-primary/25">
-                    <span className="text-sm font-medium text-primary-foreground/40">{String(index + 1).padStart(2, "0")}</span>
-                    <h3 className="mt-10 text-2xl leading-tight font-medium tracking-[-.04em]">{principle.title}</h3>
+                    <div className="flex items-start justify-between gap-4">
+                      <IconTile name={principle.icon} />
+                      <span className="text-sm font-medium text-primary-foreground/40">{String(index + 1).padStart(2, "0")}</span>
+                    </div>
+                    <h3 className="mt-8 text-2xl leading-tight font-medium tracking-[-.04em]">{principle.title}</h3>
                     <p className="mt-3 font-subtext text-[15px] leading-relaxed text-primary-foreground/70">{principle.body}</p>
                   </Reveal>
                 </li>
@@ -144,24 +161,61 @@ export default function CareersPage() {
             <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
               <Reveal>
                 <p className="text-xs font-medium tracking-[.14em] text-primary uppercase">Remote first</p>
-                <h2 id="remote-title" className="mt-5 text-[clamp(2.2rem,4.5vw,4rem)] leading-[1.02] font-medium tracking-[-.055em]">Three countries.<br />One team.</h2>
-                <p className="mt-6 max-w-lg font-subtext text-base leading-relaxed text-white/75">We write things down, keep meetings few and focused, and make the most of the hours we share. You’ll have the freedom to work your way, and a team that’s always a message away.</p>
+                <h2 id="remote-title" className="mt-5 text-[clamp(2.2rem,4.5vw,4rem)] leading-[1.02] font-medium tracking-[-.055em]">One team.<br />Anywhere.</h2>
+                <p className="mt-6 max-w-lg font-subtext text-base leading-relaxed text-white/75">We’re a global team that hires great people wherever they are. We write things down, keep meetings few and focused, and make the most of the hours we share. You’ll have the freedom to work your way, and a team that’s always a message away.</p>
               </Reveal>
+              <div>
+              <p className="mb-4 font-subtext text-xs tracking-[.08em] text-white/55 uppercase">Where our team is today</p>
               <ul className="grid gap-3">
                 {locations.map((location, index) => (
                   <li key={location.country}>
-                    <Reveal delay={index * .08} className="flex items-baseline justify-between gap-4 rounded-3xl border border-white/10 bg-white/[.04] px-6 py-5">
-                      <span className="text-[clamp(1.6rem,3vw,2.4rem)] font-medium tracking-[-.05em]">{location.country}</span>
+                    <Reveal delay={index * .08} className="flex items-center justify-between gap-4 rounded-3xl border border-white/10 bg-white/[.04] py-3 pr-6 pl-3">
+                      <span className="flex min-w-0 items-center gap-4"><MapTile country={location.map} /><span className="text-[clamp(1.35rem,2.4vw,2.1rem)] leading-tight font-medium tracking-[-.05em]">{location.country}</span></span>
                       <span className="shrink-0 font-subtext text-xs tracking-[.08em] whitespace-nowrap text-primary uppercase">{location.zone}</span>
                     </Reveal>
                   </li>
                 ))}
+                <li>
+                  <Reveal delay={locations.length * .08} className="flex items-center justify-between gap-4 rounded-3xl border border-dashed border-primary/45 py-3 pr-6 pl-3">
+                    <span className="flex min-w-0 items-center gap-4"><IconTile name="globe" size="lg" /><span className="text-[clamp(1.35rem,2.4vw,2.1rem)] leading-tight font-medium tracking-[-.05em] text-primary">Wherever you are</span></span>
+                    <span className="shrink-0 font-subtext text-xs tracking-[.08em] whitespace-nowrap text-white/60 uppercase">Next</span>
+                  </Reveal>
+                </li>
               </ul>
+              </div>
             </div>
             <div className="mt-10 grid h-[220px] grid-cols-2 gap-3 sm:h-[340px]">
               <Photo src="/careers/terrace-remote.webp" alt="Someone working on a laptop from a leafy terrace" sizes="(min-width: 1280px) 600px, 46vw" />
               <Photo src="/careers/garden-call.webp" alt="Someone on a call in a garden with a laptop open beside them" sizes="(min-width: 1280px) 600px, 46vw" position="40% center" />
             </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="life-title" className="mt-20 bg-white px-6 py-20 sm:mt-28 sm:px-12 sm:py-28 lg:px-16">
+          <div className="mx-auto max-w-7xl">
+            <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div>
+                <p className="text-xs font-medium tracking-[.14em] text-primary-foreground/55 uppercase">Life at Ovaal</p>
+                <h2 id="life-title" className="mt-5 max-w-[16ch] text-[clamp(2.2rem,4.5vw,4rem)] leading-[1.02] font-medium tracking-[-.055em]">Remote first. Never alone.</h2>
+              </div>
+              <p className="max-w-sm font-subtext text-sm leading-relaxed text-primary-foreground/65">We work from wherever suits us, but we make time to come together, share what we’re building and celebrate it.</p>
+            </Reveal>
+            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {rituals.map((ritual, index) => (
+                <li key={ritual.title}>
+                  <Reveal delay={(index % 3) * .08} className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-background">
+                    <div className="relative aspect-[4/3]">
+                      <Image src={ritual.photo} alt={ritual.alt} fill sizes="(min-width: 1280px) 400px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw" className="object-cover" style={{ objectPosition: ritual.position ?? "center" }} />
+                    </div>
+                    <div className="relative px-6 pb-7 sm:px-7">
+                      <div className="-mt-7 mb-5 w-fit rounded-[1.15rem] ring-4 ring-background"><IconTile name={ritual.icon} /></div>
+                      <h3 className="text-xl font-medium tracking-[-.035em]">{ritual.title}</h3>
+                      <p className="mt-2 font-subtext text-[15px] leading-relaxed text-primary-foreground/70">{ritual.body}</p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -180,8 +234,9 @@ export default function CareersPage() {
             <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {perks.map((perk, index) => (
                 <li key={perk.title}>
-                  <Reveal delay={(index % 3) * .08} className="border-t-2 border-primary pt-6">
-                    <h3 className="text-xl font-medium tracking-[-.035em]">{perk.title}</h3>
+                  <Reveal delay={(index % 3) * .08}>
+                    <IconTile name={perk.icon} />
+                    <h3 className="mt-5 text-xl font-medium tracking-[-.035em]">{perk.title}</h3>
                     <p className="mt-2.5 font-subtext text-[15px] leading-relaxed text-primary-foreground/70">{perk.body}</p>
                   </Reveal>
                 </li>
@@ -190,16 +245,21 @@ export default function CareersPage() {
           </div>
         </section>
 
-        <section id="open-roles" aria-labelledby="open-roles-title" className="scroll-mt-6 bg-white px-6 py-20 sm:px-12 sm:py-28 lg:px-16">
-          <div className="mx-auto max-w-7xl">
-            <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-              <h2 id="open-roles-title" className="text-[clamp(2.2rem,4.5vw,4rem)] leading-none font-medium tracking-[-.055em]">Open roles</h2>
-              <p className="max-w-sm font-subtext text-sm leading-relaxed text-primary-foreground/65">Find a role that fits and apply in a few minutes. Each listing says where the role is based.</p>
-            </Reveal>
-            <div className="mt-10 overflow-hidden rounded-[1.75rem] ring-1 ring-primary-foreground/10">
-              <JobBoard />
+        <section id="open-roles" aria-labelledby="open-roles-title" className="scroll-mt-6 px-6 sm:px-12 lg:px-16">
+          <Reveal className="relative isolate mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 overflow-hidden rounded-[2rem] bg-primary-foreground px-7 py-14 text-white sm:px-12 sm:py-20 md:flex-row md:items-end">
+            <div aria-hidden="true" className="absolute -right-32 -bottom-48 -z-10 size-[28rem] rounded-full bg-primary/15 blur-3xl" />
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium tracking-[.14em] text-primary uppercase">Open roles</p>
+              <h2 id="open-roles-title" className="mt-5 text-[clamp(2.2rem,4.5vw,4rem)] leading-[1.02] font-medium tracking-[-.055em]">Find your role at Ovaal.</h2>
+              <p className="mt-5 max-w-lg font-subtext text-base leading-relaxed text-white/75">See every open role, where it’s based and what it involves. Applying takes a few minutes.</p>
             </div>
-          </div>
+            <a href={rolesUrl} target="_blank" rel="noopener noreferrer" className={`${pill} shrink-0 gap-2 text-primary-foreground hover:text-primary focus-visible:outline-primary`}>
+              <HoverFill color="dark" />
+              <span className="relative z-10">View open roles</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="relative z-10 size-4"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </Reveal>
         </section>
 
         <section aria-labelledby="closing-title" className="px-6 py-20 sm:px-12 sm:py-24 lg:px-16">
