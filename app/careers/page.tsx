@@ -31,10 +31,10 @@ const locations: { country: string; map: CountryName; zone: string }[] = [
 const rituals: { icon: IconName; title: string; body: string; photo: string; alt: string; position?: string }[] = [
   { icon: "plane", title: "Team offsites", body: "A few times a year we get together in person, wherever the team is, to plan what’s next, build together and celebrate what we’ve done." , photo: "/careers/offsite-waterfall.webp", alt: "A group of friends on a trip to a waterfall", position: "center 70%" },
   { icon: "screen", title: "Demo days", body: "We regularly show each other what we’ve shipped. Big feature or small fix, good work gets seen." , photo: "/careers/demo-presenting.webp", alt: "A woman presenting an idea to a room", position: "center 30%" },
-  { icon: "confetti", title: "Loud about wins", body: "A new restaurant goes live, a record weekend, a stubborn bug finally fixed. We make noise about it." , photo: "/careers/wins-road-trip.webp", alt: "A joyful group of friends on a road trip" },
+  { icon: "confetti", title: "Loud about wins", body: "A new restaurant goes live, a record weekend, a stubborn bug finally fixed. We make noise about it." , photo: "/careers/wins-high-five.webp", alt: "Two colleagues high-fiving in an office" },
   { icon: "utensils", title: "Time with restaurants", body: "Everyone spends time with the restaurants we serve, from watching a busy service to a call with an owner." , photo: "/audiences/local-eateries.webp", alt: "A local eatery with food ready at the serving counter" },
   { icon: "code", title: "Hack weeks", body: "We set time aside to build the ideas that don’t fit on the roadmap yet. Some of the best ones end up on it." , photo: "/careers/hack-coding.webp", alt: "Two people coding together at a monitor" },
-  { icon: "book", title: "Learning out loud", body: "We share what we’re learning, from short talks to write-ups, so the whole team gets better together." , photo: "/careers/learning-talk.webp", alt: "Three people listening closely during a talk" },
+  { icon: "book", title: "Learning out loud", body: "We share what we’re learning, from short talks to write-ups, so the whole team gets better together." , photo: "/careers/learning-whiteboard.webp", alt: "A man presenting at a whiteboard to colleagues", position: "center 35%" },
 ];
 
 const perks: { icon: IconName; title: string; body: string }[] = [
@@ -52,8 +52,8 @@ const perks: { icon: IconName; title: string; body: string }[] = [
 // terrace-remote KfnUVCCTDDI (@ethnoza), garden-call ql0Bzke7too (@officialnanakay),
 // celebrating-outdoors 3DG8UO3T1tk (@yanick_folly_229), headphones-smiling nBiJoRbVHmA (@mhyk3y),
 // offsite-waterfall QkftoMBGJNU (@twendeafricatours), demo-presenting QzS4u1uTwuY (@ideanaire),
-// wins-road-trip WiP0H3CrunM (@anniespratt), hack-coding IgUR1iX0mqM (@disruptxn),
-// learning-talk MDcaad-_hv0 (@ladyufoma001).
+// wins-high-five ti8cT-DKwes (@ninthgrid_), hack-coding IgUR1iX0mqM (@disruptxn),
+// learning-whiteboard CjYnf6YL0NY (@ukblacktech).
 function Photo({ src, alt, sizes, position = "center", priority = false }: { src: string; alt: string; sizes: string; position?: string; priority?: boolean }) {
   return (
     <div className="relative h-full min-h-0 overflow-hidden rounded-[1.5rem] bg-primary-foreground/10 sm:rounded-[1.75rem]">
