@@ -11,7 +11,7 @@ import { FinalCtaSection } from "./final-cta-section";
 
 const links = [
   ["Product", "#product"], ["How it works", "#how-it-works"],
-  ["Roadmap", "#roadmap"], ["Pricing", "#pricing"], ["FAQ", "#faq"],
+  ["Roadmap", "#roadmap"], ["Pricing", "#pricing"], ["FAQ", "#faq"], ["Careers", "/careers"],
 ];
 
 // Populate with verified destinations when the brand profiles and legal pages are ready.

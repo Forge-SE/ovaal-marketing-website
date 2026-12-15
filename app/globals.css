@@ -33,6 +33,10 @@ body {
   font-family: var(--font-tomato-grotesk), Arial, sans-serif;
 }
 
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
 .font-subtext {
   font-family: var(--font-season-sans), Arial, sans-serif;
   font-variation-settings: "SERF" 0;
