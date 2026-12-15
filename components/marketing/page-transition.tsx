@@ -52,7 +52,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
   return (
     <TransitionContext.Provider value={(target) => {
-      if ((target === "/" || target === "/beta") && target !== pathname) setPending({ target, minimum: 800 });
+      if ((target === "/" || target === "/talk-to-sales") && target !== pathname) setPending({ target, minimum: 800 });
     }}>
       <PageReadyContext.Provider value={pending === null}>
         <div inert={pending !== null} aria-busy={pending !== null} className="min-h-full">{children}</div>

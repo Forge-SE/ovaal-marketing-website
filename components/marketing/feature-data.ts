@@ -1,5 +1,10 @@
 export const features = [
   {
+    kind: "qr",
+    title: "QR ordering that lets guests order and pay from the table",
+    description: "Guests scan the code on their table, browse your menu, order and pay from their phone. Orders go straight to the kitchen board.",
+  },
+  {
     kind: "insights",
     title: "Insights and a daily digest that show how yesterday went",
     description: "Today’s net sales against the same weekday last week, one recommendation, and a digest in your inbox before service starts.",

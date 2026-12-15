@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { BetaForm } from "@/components/beta/beta-form";
 
-export const metadata: Metadata = { title: "Join the beta — Ovaal", description: "Help shape Ovaal. Join the beta for a restaurant platform built around better service and room to grow." };
+export const metadata: Metadata = { title: "Talk to sales — Ovaal", description: "Talk to the Ovaal sales team about bringing QR ordering, kitchen, payments, stock and insight to your restaurant." };
 
-export default function BetaPage() {
+export default function TalkToSalesPage() {
   return (
     <main className="min-h-svh bg-[#fafbf7] text-primary-foreground lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
       <aside className="relative isolate flex min-h-[300px] flex-col justify-between overflow-hidden bg-primary-foreground p-7 text-white sm:p-10 lg:sticky lg:top-0 lg:h-svh lg:min-h-[650px] lg:p-12">
@@ -17,7 +17,7 @@ export default function BetaPage() {
           <p className="mt-5 max-w-xs font-subtext text-sm leading-relaxed text-white/80">Your orders, kitchen, payments, stock and insight. Working together, with you.</p>
         </div>
       </aside>
-      <section aria-label="Beta signup" className="px-6 py-9 sm:px-12 sm:py-12 lg:px-12 xl:px-20">
+      <section aria-label="Talk to sales" className="px-6 py-9 sm:px-12 sm:py-12 lg:px-12 xl:px-20">
         <div className="mx-auto max-w-[660px]">
           <BetaForm />
         </div>

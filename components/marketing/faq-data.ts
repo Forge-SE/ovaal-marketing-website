@@ -3,7 +3,7 @@ export const faqCategories = [
   { id: "payments", label: "Orders & payments" },
   { id: "setup", label: "Setup & devices" },
   { id: "team", label: "Team & data" },
-  { id: "beta", label: "The beta" },
+  { id: "start", label: "Getting started" },
 ] as const;
 
 export type FaqCategory = (typeof faqCategories)[number]["id"];
@@ -13,7 +13,7 @@ export const faqs: { id: string; category: FaqCategory; question: string; answer
     id: "platform",
     category: "platform",
     question: "Is Ovaal just a point of sale?",
-    answer: "No. Ovaal is a restaurant platform. Ordering, kitchen, payments, stock and insight work together today, and guests can already reach you by phone, with self-service ordering on the way.",
+    answer: "No. Ovaal is a restaurant platform. Ordering, kitchen, payments, stock and insight work together today, and guests can order and pay from their table by scanning a QR code.",
   },
   {
     id: "availability",
@@ -25,7 +25,7 @@ export const faqs: { id: string; category: FaqCategory; question: string; answer
     id: "self-service",
     category: "platform",
     question: "Will guests be able to order for themselves?",
-    answer: "That’s on our roadmap. Self-service ordering is planned as an option alongside the POS, for restaurants that want it.",
+    answer: "Yes. Guests scan the QR code on their table to see your menu, order and pay from their phone. Orders go straight to your kitchen board, alongside the orders your team takes at the counter.",
   },
   {
     id: "internet",
@@ -55,7 +55,7 @@ export const faqs: { id: string; category: FaqCategory; question: string; answer
     id: "devices",
     category: "setup",
     question: "What devices does it run on?",
-    answer: "Tell us which devices you use when you join the beta, and we’ll confirm your setup before onboarding.",
+    answer: "Tell us which devices you use when you talk to sales, and we’ll confirm your setup before onboarding.",
   },
   {
     id: "staff-access",
@@ -88,9 +88,9 @@ export const faqs: { id: string; category: FaqCategory; question: string; answer
     answer: "Ovaal is built for a single restaurant today. Multiple locations are on our roadmap.",
   },
   {
-    id: "join-beta",
-    category: "beta",
-    question: "How do I join the beta?",
-    answer: "Leave your details and we’ll be in touch. We’re onboarding our first restaurants from November.",
+    id: "get-started",
+    category: "start",
+    question: "How do I get started?",
+    answer: "Talk to our sales team. Tell us about your restaurant and we’ll show you Ovaal, help you choose a plan and get your team set up.",
   },
 ];

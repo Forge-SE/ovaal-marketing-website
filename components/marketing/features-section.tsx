@@ -53,10 +53,10 @@ export function FeaturesSection() {
             <h2 id="features-heading" className="max-w-[25ch] text-[clamp(1.9rem,3vw,3.15rem)] leading-[1.14] font-medium tracking-[-.052em] text-balance">Everything you need to serve better and grow.</h2>
             <p className="mt-6 max-w-[40rem] font-subtext text-[clamp(.9rem,1.05vw,.98rem)] leading-[1.6] text-primary-foreground/75">From your first order to your closing cash count, the tools to keep your team in step and your restaurant moving forward.</p>
           </div>
-          <TransitionLink href="/beta" className="group relative isolate inline-flex min-h-12 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3 text-sm font-semibold transition-[color,scale] duration-150 hover:text-primary active:scale-[.96] focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground lg:mt-2">
+          <TransitionLink href="/talk-to-sales" className="group relative isolate inline-flex min-h-12 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3 text-sm font-semibold transition-[color,scale] duration-150 hover:text-primary active:scale-[.96] focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground lg:mt-2">
             <HoverFill color="dark" base="white" />
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-primary-foreground transition-opacity duration-150 group-hover:opacity-0 group-focus-visible:opacity-0" />
-            <span className="relative z-10">Join the beta</span>
+            <span className="relative z-10">Talk to sales</span>
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="relative z-10 size-[18px]"><path d="M4 12h16m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </TransitionLink>
         </div>

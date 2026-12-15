@@ -34,6 +34,29 @@ function Dish({ className = "size-12" }: { className?: string }) {
   return <svg viewBox="0 0 64 64" fill="none" className={className}><rect width="64" height="64" rx="14" fill="var(--primary)" fillOpacity=".2" /><ellipse cx="32" cy="36" rx="23" ry="17" fill="white" /><ellipse cx="32" cy="34" rx="18" ry="12" fill="#d6a44d" /><path d="m20 31 9-5 6 5 9-2-3 12-11 3-10-6Z" fill="#c88139" /><path d="m24 24 4-5 6 5m2 4 6-5 5 7m-30 4 6 4-4 5" stroke="var(--secondary)" strokeWidth="3" strokeLinecap="round" /><circle cx="36" cy="35" r="3" fill="#f4da86" /><circle cx="27" cy="36" r="2" fill="#f4da86" /></svg>;
 }
 
+function QrCode({ className = "size-16" }: { className?: string }) {
+  const cells = ["1110111", "1010101", "1110111", "0001000", "1101011", "0110110", "1011101"];
+  return <svg viewBox="0 0 7 7" shapeRendering="crispEdges" className={className}>{cells.flatMap((row, y) => [...row].map((cell, x) => cell === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="currentColor" /> : null))}</svg>;
+}
+
+function QrPreview() {
+  return <div className="relative mx-auto w-[300px] max-w-[calc(100%-2rem)] pt-3">
+    <Panel className="absolute top-10 -left-1 w-[118px] rotate-[-6deg] p-3! text-center">
+      <QrCode className="mx-auto size-[72px]" />
+      <p className="mt-2 text-[10px] font-medium">Table 04</p>
+      <p className="mt-0.5 text-[8px] text-primary-foreground/50">Scan to order & pay</p>
+    </Panel>
+    <div className="relative ml-auto w-[190px] rotate-[3deg] rounded-[1.75rem] bg-primary-foreground p-1.5">
+      <div className="rounded-[1.4rem] bg-white p-3.5">
+        <div className="flex items-center justify-between"><span className="text-[10px] font-medium">Table 04</span><Badge>Dine-in</Badge></div>
+        <div className="mt-3 flex items-center gap-2.5"><Dish className="size-10 shrink-0" /><div><p className="text-[10px] font-medium">Jollof & chicken</p><p className="mt-0.5 text-[10px]">GH₵ 65.00</p></div></div>
+        <div className="mt-3 rounded-xl bg-neutral-50 px-3 py-2"><Row label="Total" value="GH₵ 65.00" strong /></div>
+        <div className="mt-3 flex items-center justify-between rounded-full bg-primary px-3.5 py-2 text-[10px] font-medium"><span>Order & pay</span><span>→</span></div>
+      </div>
+    </div>
+  </div>;
+}
+
 function InsightsPreview() {
   const chartFillId = useId();
   return <div className="relative mx-auto w-[300px] max-w-[calc(100%-2rem)] pt-6">
@@ -160,7 +183,7 @@ function TaxPreview() {
 }
 
 export function FeaturePreview({ kind }: { kind: FeatureKind }) {
-  const previews = { insights: InsightsPreview, alerts: AlertsPreview, inventory: InventoryPreview, discounts: DiscountsPreview, ordering: OrderingPreview, payments: PaymentsPreview, fees: FeesPreview, kitchen: KitchenPreview, shifts: ShiftsPreview, tax: TaxPreview };
+  const previews = { qr: QrPreview, insights: InsightsPreview, alerts: AlertsPreview, inventory: InventoryPreview, discounts: DiscountsPreview, ordering: OrderingPreview, payments: PaymentsPreview, fees: FeesPreview, kitchen: KitchenPreview, shifts: ShiftsPreview, tax: TaxPreview };
   const Preview = previews[kind];
   return <div aria-hidden="true" className="pointer-events-none relative h-[300px] w-full select-none font-sans text-primary-foreground transition-transform duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:-translate-y-1 motion-reduce:transition-none"><Preview /></div>;
 }
