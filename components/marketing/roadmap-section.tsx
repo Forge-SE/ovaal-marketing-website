@@ -11,7 +11,7 @@ const milestones = [
   { date: "2026", title: "Order-ready SMS and full sales export", description: "Guests hear the moment their order is ready, and you can export your full sales for your accountant." },
   { date: "2026", title: "Dish margin reports and customer book", description: "See what each dish earns and remember your regulars, with their consent." },
   { date: "2026", title: "AI phone assistant", description: "Answers calls and takes orders, so your team isn’t overwhelmed at peak hours." },
-  { date: "November 2026", title: "Beta program opens", description: "Ovaal goes live with our first restaurants in Ghana: ordering, kitchen, payments, stock, insights and offline cash orders." },
+  { date: "November 2026", title: "Ovaal goes live", description: "Our first restaurants in Ghana go live with ordering, kitchen, payments, stock, insights and offline cash orders." },
 ];
 const lockedGroups = [
   { year: "2026", items: [{ date: "December 2026", title: "Locked" }] },

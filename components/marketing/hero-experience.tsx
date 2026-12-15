@@ -200,7 +200,7 @@ export function HeroExperience() {
               animate={{ opacity: pageReady ? 1 : 0, y: pageReady || reduceMotion ? 0 : 12 }}
               transition={{ duration: reduceMotion ? 0 : 0.6, delay: pageReady && !reduceMotion ? 0.5 : 0, ease: [0.2, 0, 0, 1] }}
               className="mt-6 max-w-[42rem] font-subtext text-[clamp(0.98rem,1.35vw,1.12rem)] leading-[1.55] text-secondary-foreground/85 sm:mt-8">
-              Ovaal puts orders, kitchen, payments, stock and insight on one platform,
+              Ovaal puts QR ordering, the kitchen, payments, stock and insight on one platform,
               so guests get a smoother experience and you get the numbers to grow.
             </motion.p>
             <motion.div
@@ -209,11 +209,11 @@ export function HeroExperience() {
               transition={{ duration: reduceMotion ? 0 : 0.6, delay: pageReady && !reduceMotion ? 0.65 : 0, ease: [0.2, 0, 0, 1] }}
               className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-9">
               <Link
-                href="/beta"
+                href="/talk-to-sales"
                 className="group relative isolate inline-flex min-h-12 items-center justify-center overflow-hidden rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground transition-[color,scale] duration-150 hover:text-primary active:scale-[0.96] focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
                 <HoverFill color="dark" />
-                <span className="relative z-10">Join the beta</span>
+                <span className="relative z-10">Talk to sales</span>
               </Link>
               <a
                 href="#how-it-works"

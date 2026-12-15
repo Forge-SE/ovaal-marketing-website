@@ -54,12 +54,12 @@ export function PlatformSection() {
             </p>
           </div>
           <Link
-            href="/beta"
+            href="/talk-to-sales"
             className="group relative isolate inline-flex min-h-12 shrink-0 items-center justify-center overflow-hidden rounded-full px-7 py-3 text-sm font-semibold text-primary-foreground transition-[color,scale] duration-150 hover:text-primary active:scale-[0.96] focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground lg:mt-2"
           >
             <HoverFill color="dark" base="white" />
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-primary-foreground transition-opacity duration-150 group-hover:opacity-0 group-focus-visible:opacity-0" />
-            <span className="relative z-10">Join the beta</span>
+            <span className="relative z-10">Talk to sales</span>
           </Link>
         </div>
 

@@ -24,7 +24,7 @@ const seasonSans = localFont({
 export const metadata: Metadata = {
   title: "Ovaal — The restaurant platform for growth, built on great guest experiences",
   description:
-    "Ovaal puts ordering, kitchen, payments, stock and insight on one platform, so guests get a smoother experience and your restaurant gets the numbers to grow. Cash orders keep flowing when the network drops. Launching in Ghana, built for restaurants everywhere. Join the beta.",
+    "Ovaal puts QR ordering, the kitchen, payments, stock and insight on one platform, so guests get a smoother experience and your restaurant gets the numbers to grow. Cash orders keep flowing when the network drops. Talk to sales to get started.",
   icons: {
     icon: [
       { url: "/pwa-192x192.png", sizes: "192x192", type: "image/png" },

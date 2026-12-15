@@ -69,9 +69,9 @@ export function BetaForm() {
             Back to home
           </Link>
           <motion.div initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .4 }}>
-            <p className="text-xs font-semibold tracking-[.14em] uppercase text-primary-foreground/55">Join the Ovaal beta</p>
-            <h1 className="mt-4 max-w-lg text-[clamp(2.2rem,3.7vw,3.6rem)] leading-[1.05] tracking-[-.05em]">Your next chapter starts here.</h1>
-            <p className="mt-5 max-w-lg font-subtext text-[15px] leading-relaxed text-primary-foreground/65">Tell us a little about you and your restaurant. Help shape a platform built around better service and room to grow.</p>
+            <p className="text-xs font-semibold tracking-[.14em] uppercase text-primary-foreground/55">Talk to sales</p>
+            <h1 className="mt-4 max-w-lg text-[clamp(2.2rem,3.7vw,3.6rem)] leading-[1.05] tracking-[-.05em]">Let’s bring Ovaal to your restaurant.</h1>
+            <p className="mt-5 max-w-lg font-subtext text-[15px] leading-relaxed text-primary-foreground/65">Tell us a little about you and your restaurant, and our sales team will be in touch to show you Ovaal and find the right plan.</p>
           </motion.div>
           <motion.form noValidate onSubmit={async (event) => { event.preventDefault(); const errors = await formik.validateForm(); void formik.submitForm(); const first = Object.keys(errors)[0]; if (first) document.getElementById(first)?.focus(); }} initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: reduceMotion ? 0 : .085, delayChildren: reduceMotion ? 0 : .12 } } }} className="mt-9 space-y-5">
             {row(field("fullName", "Full name", "Your full name", "text", "name"), "name")}
@@ -104,10 +104,10 @@ export function BetaForm() {
                 </NumberField.Root>
                 {errorFor("branches") && <p id="branches-error" className="mt-2 text-xs text-red-700">{errorFor("branches")}</p>}
               </div>, "branches")}
-            {row(<div className="sm:col-span-2"><LoadingButton type="submit" loading={formik.isSubmitting} loadingLabel="Submitting your beta signup" className="mt-2 min-h-13 w-full px-7 py-3.5">Join the beta<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-5"><path d="M4 12h16m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg></LoadingButton></div>, "submit")}
+            {row(<div className="sm:col-span-2"><LoadingButton type="submit" loading={formik.isSubmitting} loadingLabel="Sending your details" className="mt-2 min-h-13 w-full px-7 py-3.5">Talk to sales<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-5"><path d="M4 12h16m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg></LoadingButton></div>, "submit")}
           </motion.form>
           {formik.status && <p role="alert" className="mt-4 rounded-2xl bg-red-50 px-4 py-3 font-subtext text-sm leading-relaxed text-red-800">{formik.status}</p>}
-          <p className="mt-5 text-center font-subtext text-xs leading-relaxed text-primary-foreground/65">By joining, you ask us to contact you about the Ovaal beta. Read our <Link href="/privacy-policy" className="rounded-sm underline underline-offset-4 focus-visible:outline-2">Privacy Policy</Link> and <Link href="/terms-of-service" className="rounded-sm underline underline-offset-4 focus-visible:outline-2">Terms of Service</Link>. <CookieSettingsButton className="text-xs" /></p>
+          <p className="mt-5 text-center font-subtext text-xs leading-relaxed text-primary-foreground/65">By submitting, you ask our sales team to contact you about Ovaal. Read our <Link href="/privacy-policy" className="rounded-sm underline underline-offset-4 focus-visible:outline-2">Privacy Policy</Link> and <Link href="/terms-of-service" className="rounded-sm underline underline-offset-4 focus-visible:outline-2">Terms of Service</Link>. <CookieSettingsButton className="text-xs" /></p>
         </motion.div>
       )}
     </AnimatePresence>
